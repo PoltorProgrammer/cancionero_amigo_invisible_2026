@@ -10,8 +10,12 @@ h1, h2, .title { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
 
 /* Home: the record crate */
 .hero { max-width: 1280px; margin: auto; padding: 30px clamp(16px, 4vw, 52px) 0; }
-.hero-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+#random { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+#random svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; line-height: .95; margin: 0 0 6px; letter-spacing: -.02em; }
+/* The title gives way so that the button stays beside it. */
+@media (max-width: 500px) { h1 { font-size: clamp(1.8rem, 10vw, 2.4rem); } }
 .dedication { margin: 0; font-size: 1.15rem; }
 .tools { display: flex; gap: 10px; margin-left: auto; align-self: flex-start; }
 .sort { position: relative; }
@@ -23,12 +27,18 @@ h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; line-height: .95; 
 .sort-menu button { border: 0; background: none; border-radius: 8px; padding: 7px 12px; text-align: left; }
 .sort-menu button:hover { background: #ffffff1a; }
 .sort-menu button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.records { list-style: none; max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 52px) 40px; display: grid; gap: 34px 46px; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+/* The artist menu opens under its left edge and scrolls: the list is long. */
+.by-artist .sort-menu { left: 0; right: auto; width: max-content; min-width: 100%; max-width: min(320px, 100vw - 32px); box-sizing: border-box; max-height: min(380px, 55vh); overflow-y: auto; overscroll-behavior: contain; }
+.records { list-style: none; max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 52px) 40px; display: grid; gap: 34px 46px; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); overflow-x: clip; /* the turned record's corners must not widen the page */ }
 .record a { display: block; color: inherit; text-decoration: none; }
 .sleeve { position: relative; }
 .sleeve .cover { position: relative; z-index: 1; box-shadow: 0 10px 22px #0005; }
 .vinyl { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle, var(--accent) 0 17%, #101010 18% 30%, #2b2b2b 31% 32%, #101010 33% 46%, #2b2b2b 47% 48%, #101010 49%); transition: transform .25s; }
-.record a:hover .vinyl, .record a:focus-visible .vinyl { transform: translateX(24%) rotate(40deg); }
+.record a:hover .vinyl, .record a:focus-visible .vinyl, .record.out .vinyl { transform: translateX(24%) rotate(40deg); }
+/* Touch screens: leave room beside the sleeve for the record to come out. */
+@media (hover: none) { .sleeve { width: 84%; } .vinyl { transition-duration: .5s; } }
+/* Upright phones: two records side by side. */
+@media (max-width: 500px) { .records { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; } }
 .title { display: block; margin-top: 12px; font-size: 1.15rem; font-weight: 800; line-height: 1.15; }
 .subtitle { display: block; opacity: .8; }
 .card-chords { display: block; margin-top: 4px; color: var(--accent); font-weight: 700; word-spacing: .4em; }
@@ -223,15 +233,48 @@ img.cover { object-fit: cover; }
   .book.scrolling { max-width: 760px; }
 }
 
+.toolbar { display: contents; }
+
+/* Phones only scroll, and the tone is changed by tapping it. Everything sits in one row above the chords,
+   so the lyrics reach the bottom of the screen. */
+.phone .controls, .phone .key-buttons [data-action^="key-"] { display: none; }
+.phone .toolbar { display: flex; align-items: center; gap: 8px; width: 100%; }
+/* Upright, keep Tono and Aa off the edges; very narrow screens need the room. */
+.phone:not(.sideways) .toolbar { box-sizing: border-box; padding-inline: clamp(0px, 100vw - 340px, 10px) clamp(0px, 100vw - 340px, 6px); }
+.phone #key-slot { flex: 1; min-width: 0; }
+.phone .key-control { flex-direction: row; gap: 8px; }
+.phone .key-buttons { flex: none; }
+.phone .key-buttons [data-action="show-keys"] { width: 5.8em; height: 40px; }
+.phone .key-marks { order: 1; flex-direction: column-reverse; align-items: flex-start; gap: 3px; height: auto; min-width: 0; }
+.phone .key-marks .badge { font-size: .74rem; padding: 0 7px; white-space: nowrap; }
+.phone .play { width: 44px; height: 44px; }
+.phone .size-menu summary { width: 36px; height: 36px; font-size: .95rem; }
+.phone .size-slider { top: calc(100% + 8px); bottom: auto; }
+/* The speed only shows while the song is moving, floating over the lyrics. */
+.phone .autoscroll .speed { display: none; }
+.phone.playing .autoscroll .speed { display: flex; position: fixed; left: 50%; bottom: 14px; z-index: 6; transform: translateX(-50%); box-shadow: 0 8px 22px #0009; }
+
+/* A phone held sideways is short: the tone, chords and play go beside the lyrics, which get the full height.
+   There is room for the speed, so it stays in view. */
+.sideways .stand { flex-direction: row; align-items: stretch; gap: 32px; }
+.sideways .side { order: 0; width: 284px; justify-content: flex-start; gap: 8px; overflow-y: auto; }
+.sideways .book.scrolling { width: auto; }
+.sideways .song-header .cover { width: 42px; }
+.sideways .chord-panel { display: grid; width: auto; gap: 6px 10px; margin-block: auto; }
+.sideways .chord-panel .diagram { font-size: .78rem; }
+.sideways .autoscroll { flex: none; justify-content: center; gap: 8px; }
+.phone.sideways .autoscroll .speed { display: flex; position: static; transform: none; box-shadow: inset 0 1px 4px #0006; }
+
 /* Phones */
 @media (max-width: 700px) {
   /* The two symbols share the artist's row, so the tags get the full width. */
-  .by-artist { flex: 1 1 200px; }
+  .by-artist { flex: 1 1 150px; min-width: 0; }
   .tools { order: 1; align-self: center; }
   .tags { order: 2; flex-basis: 100%; }
   #song { gap: 8px; padding: 8px; }
   .song-header { gap: 6px 10px; }
-  .song-header .cover { display: none; }
+  .song-header .cover { width: 44px; }
+  .song-header .song-name { flex-basis: 0; } /* a long title wraps beside the cover, not under it */
   .song-header h2 { font-size: 1.15rem; }
   .song-header p { font-size: .8rem; }
   .song-header .song-meta { column-gap: 10px; }
@@ -243,8 +286,6 @@ img.cover { object-fit: cover; }
   .turn-prev { left: 8px; }
   .turn-next { right: 12px; }
   .controls { justify-content: space-between; gap: 6px; font-size: .82rem; }
-  /* The scroll controls are too wide to share a row and stay centred. */
-  .scroll-mode .autoscroll { order: -1; flex-basis: 100%; justify-content: center; }
   .btn { padding: 6px 10px; }
   .controls .btn { padding: 5px 8px; }
   .mode-switch button { padding: 5px 13px; }

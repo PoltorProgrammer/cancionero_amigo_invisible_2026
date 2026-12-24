@@ -45,6 +45,9 @@
   window.SONGS.forEach((song) => {
     const d = defaults(song);
     song.shownChords = chordsAt(song, d.shift);
+    // "principiante": only major and minor chords, in a key with no finger barre.
+    const plain = song.shownChords.every((c) => /^[A-G][#b]?m?$/.test(c));
+    if (song.chords.length && plain && !countBarres(song.shownChords)) song.tags.push("principiante");
   });
 
   /* ---------- Home ---------- */
@@ -62,7 +65,37 @@
       <span class="title">${Render.escapeHtml(song.title)}</span><span class="subtitle">${Render.escapeHtml(song.artist)}</span>
       ${song.chords.length ? `<span class="card-chords">${song.shownChords.join(" ")}</span>` : `<span class="subtitle">Sin acordes todavía</span>`}
       ${draftBadge(song)}</a></li>`).join("") || `<li class="empty">${window.SONGS.length ? NO_RESULTS : "Todavía no hay canciones."}</li>`;
+    spotRecord();
   }
+  /* With no mouse to hover, one record at a time slides out of its sleeve: the one nearest
+     a reading spot. Records sharing a row take turns, left to right. The spot runs from
+     the first record to the last as she scrolls from top to bottom. */
+  const touch = matchMedia("(hover: none)");
+  let spotting = false;
+  function spotRecord() {
+    if (spotting) return;
+    spotting = true;
+    requestAnimationFrame(() => {
+      spotting = false;
+      if ($("home").hidden) return;
+      const records = [...$("records").querySelectorAll(".record")];
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const turns = records.map((record) => {
+        const row = records.filter((other) => other.offsetTop === record.offsetTop);
+        const turn = (row.indexOf(record) - (row.length - 1) / 2) * record.offsetHeight / row.length;
+        const box = record.querySelector(".sleeve").getBoundingClientRect();
+        return scrollY + box.top + box.height / 2 + turn;
+      });
+      const spot = turns[0] + progress * (turns[turns.length - 1] - turns[0]);
+      const far = turns.map((y) => Math.abs(y - spot));
+      const chosen = far.indexOf(Math.min(...far));
+      records.forEach((record, i) => record.classList.toggle("out", touch.matches && i === chosen));
+    });
+  }
+  addEventListener("scroll", spotRecord, { passive: true });
+  addEventListener("resize", spotRecord);
+  touch.addEventListener("change", spotRecord);
   const playable = () => visible.filter((s) => s.chords.length);
   setupFilters($("filters"), $("clear"), (result) => { visible = result; renderRecords(); $("random").disabled = !playable().length; });
   $("filters").append($("tools")); // same row as the tags
@@ -85,7 +118,7 @@
 
   /* ---------- Song page ---------- */
   const book = $("book"), viewport = $("viewport"), flow = $("flow"), spread = $("spread"), view = $("song"), keyDialog = $("key-dialog");
-  let current = null, mode = "book", page = 0, pages = 1, perView = 1, views = 1, size = Number(load("size")) || 1.15;
+  let current = null, mode = "book", chosenMode = "book", page = 0, pages = 1, perView = 1, views = 1, size = Number(load("size")) || 1.15;
   let speed = 3, scrolling = 0, homeScroll = 0, wakeLock = null;
   let shift = 0, useCapo = false;
 
@@ -264,9 +297,23 @@
     if (!n) return;
     const { clientWidth: across, clientHeight: height } = panel.parentElement;
     let columns = 1, width = 0;
-    if (narrow.matches) {
+    if (view.classList.contains("sideways")) {
+      // Beside the lyrics, between the tone and the play button: as large as fits both ways.
+      const side = panel.parentElement, others = [...side.children].filter((c) => c !== panel);
+      const down = height - others.reduce((sum, c) => sum + c.offsetHeight, 0) - 8 * others.length;
+      for (let c = 3; c <= 6; c++) {
+        const rows = Math.ceil(n / c);
+        const w = Math.min(60, (across - 10 * (c - 1)) / c, (down - 6 * (rows - 1)) / rows / 1.4);
+        if (w > width + 1) { width = w; columns = c; }
+      }
+      width = Math.max(40, width);
+    } else if (narrow.matches) {
       // One row above the page, without taking too much height from the lyrics.
-      width = Math.max(46, Math.min(across < 600 ? 68 : 100, (across - 8 * (n - 1)) / n));
+      width = Math.min(across < 600 ? 68 : 100, (across - 8 * (n - 1)) / n);
+      if (width < 36) { // too small to read: two even rows
+        const half = Math.ceil(n / 2);
+        width = Math.max(44, Math.min(60, (across - 8 * (half - 1)) / half));
+      }
     } else {
       const room = 300, down = height - $("key-slot").offsetHeight - 22;
       // Try one to three columns below the tone and keep the largest drawings.
@@ -303,6 +350,7 @@
   function centreUnderBook() {
     const middle = view.querySelector(mode === "scroll" ? ".autoscroll" : ".pager");
     middle.style.left = "";
+    if (phone.matches) return; // there is nothing under the book
     const own = middle.getBoundingClientRect(), under = book.getBoundingClientRect();
     let dx = under.left + under.width / 2 - (own.left + own.width / 2);
     for (const [selector, before] of [[".mode-switch", true], [".settings", false]]) {
@@ -313,9 +361,27 @@
     middle.style.left = dx + "px";
   }
 
+  // Phones always scroll: pages make no sense on a screen that small.
+  const phone = matchMedia("(max-width: 700px), (max-height: 500px) and (pointer: coarse)");
+  const short = matchMedia("(orientation: landscape) and (max-height: 500px)");
+  [phone, short].forEach((query) => query.addEventListener("change", () => layout()));
+
   function layout() {
     if (!current) return;
     finishTurn();
+    mode = phone.matches ? "scroll" : chosenMode;
+    view.classList.toggle("phone", phone.matches);
+    // On a phone the footer goes: play and text size move up beside the tone.
+    // Held sideways, play goes below the chords instead.
+    const sideways = phone.matches && short.matches;
+    view.classList.toggle("sideways", sideways);
+    const autoscroll = view.querySelector(".autoscroll"), settings = view.querySelector(".settings");
+    const sizeHome = view.querySelector(phone.matches ? ".toolbar" : ".controls");
+    const playHome = sideways ? view.querySelector(".side") : sizeHome;
+    if (autoscroll.parentElement !== playHome || settings.parentElement !== sizeHome) {
+      playHome.append(autoscroll);
+      sizeHome.append(settings);
+    }
     const scrollMode = mode === "scroll";
     book.classList.toggle("scrolling", scrollMode);
     view.classList.toggle("scroll-mode", scrollMode);
@@ -370,6 +436,7 @@
   function showPlaying(on) {
     const b = view.querySelector('[data-action="scroll"]'), name = on ? "Parar" : "Bajar sola";
     b.setAttribute("aria-pressed", on);
+    view.classList.toggle("playing", on);
     b.setAttribute("aria-label", name);
     b.title = name;
   }
@@ -421,9 +488,9 @@
     viewport.scrollTop = 0;
     setSpeed(Number(load("speed-" + song.id)) || 3);
 
-    mode = params.get("mode") || load("mode-" + song.id);
+    chosenMode = params.get("mode") || load("mode-" + song.id);
     // No saved choice: book on wide screens, scroll on phones.
-    if (!["book", "scroll"].includes(mode)) mode = book.clientWidth >= 640 ? "book" : "scroll";
+    if (!["book", "scroll"].includes(chosenMode)) chosenMode = book.clientWidth >= 640 ? "book" : "scroll";
     layout();
     keepAwake();
   }
@@ -444,13 +511,14 @@
       $("home").hidden = false;
       document.title = "El cancionero";
       scrollTo(0, homeScroll);
+      spotRecord();
     }
   }
 
   view.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.mode) { mode = b.dataset.mode; save("mode-" + current.id, mode); page = 0; return layout(); }
+    if (b.dataset.mode) { chosenMode = b.dataset.mode; save("mode-" + current.id, chosenMode); page = 0; return layout(); }
     if (b.dataset.view) return goToPage(Number(b.dataset.view));
     if (b.dataset.shift) { keyDialog.close(); return setShift(Number(b.dataset.shift)); }
     const action = b.dataset.action;

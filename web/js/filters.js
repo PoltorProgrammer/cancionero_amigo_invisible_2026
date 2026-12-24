@@ -21,23 +21,62 @@
     const chips = (group, values) => values.map((v) => `<button type="button" class="chip" data-group="${group}" data-value="${escapeHtml(v)}" aria-pressed="false">${escapeHtml(v)}</button>`).join("");
     container.innerHTML = `
       <input type="search" class="search" placeholder="Busca por título, artista o letra" aria-label="Buscar por título, artista o letra">
-      <select class="by-artist" aria-label="Artista"><option value="">Todos los artistas</option>${unique(all.map((s) => s.artist)).map((a) => `<option>${escapeHtml(a)}</option>`).join("")}</select>
-      <div class="chips tags">${chips("tags", unique(all.flatMap((s) => s.tags)))}</div>`;
+      <details class="by-artist"><summary aria-label="Artista"><span>Todos los artistas</span></summary><div class="sort-menu">${["", ...unique(all.map((s) => s.artist))].map((a) => `<button type="button" data-artist="${escapeHtml(a)}" aria-pressed="${!a}">${escapeHtml(a || "Todos los artistas")}</button>`).join("")}</div></details>
+      <div class="chips tags">${chips("tags", unique(all.flatMap((s) => s.tags)))}<details class="more" hidden><summary aria-label="Más categorías" title="Más categorías">…</summary><div class="chips more-menu"></div></details></div>`;
     const selected = { tags: new Set() };
-    const search = container.querySelector(".search"), artist = container.querySelector(".by-artist");
+    const search = container.querySelector(".search"), artists = container.querySelector(".by-artist");
+    let artist = ""; // all of them
+    function pickArtist(name) {
+      artist = name;
+      artists.querySelector("summary span").textContent = name || "Todos los artistas";
+      artists.querySelectorAll("[data-artist]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.artist === name));
+    }
+
+    // The tags take two lines at most; the ones left over go behind "…".
+    const tags = container.querySelector(".tags"), more = tags.querySelector(".more"), menu = more.querySelector(".more-menu");
+    const markMore = () => more.classList.toggle("active", !!menu.querySelector('[aria-pressed="true"]'));
+    function fitTags() {
+      if (!tags.clientWidth) return; // the home page is hidden
+      more.before(...menu.children);
+      more.hidden = true;
+      const lines = () => new Set([...tags.children].filter((e) => !e.hidden).map((e) => e.offsetTop)).size;
+      if (lines() > 2) {
+        more.hidden = false;
+        while (lines() > 2 && more.previousElementSibling) menu.prepend(more.previousElementSibling);
+      } else more.open = false;
+      markMore();
+    }
+    let width = 0;
+    new ResizeObserver(() => {
+      if (tags.clientWidth === width) return;
+      width = tags.clientWidth;
+      fitTags();
+    }).observe(tags);
+    document.fonts.ready.then(fitTags); // the chips change width when the font arrives
+    // Both menus close on a click elsewhere or with Escape.
+    for (const drop of [artists, more]) {
+      document.addEventListener("click", (e) => { if (!drop.contains(e.target)) drop.open = false; });
+      drop.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        drop.open = false;
+        drop.querySelector("summary").focus();
+      });
+    }
 
     function apply() {
       const query = plain(search.value);
       const result = all.filter((song) =>
         (!query || texts.get(song).includes(query)) &&
-        (!artist.value || song.artist === artist.value) &&
+        (!artist || song.artist === artist) &&
         matchesTags(song, [...selected.tags]));
-      clearButton.hidden = !(query || artist.value || selected.tags.size);
+      clearButton.hidden = !(query || artist || selected.tags.size);
+      markMore();
       onChange(result);
     }
 
     clearButton.addEventListener("click", () => {
-      search.value = artist.value = "";
+      search.value = "";
+      pickArtist("");
       selected.tags.clear();
       container.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
       apply();
@@ -45,6 +84,13 @@
     });
     container.addEventListener("input", apply);
     container.addEventListener("click", (e) => {
+      const option = e.target.closest("[data-artist]");
+      if (option) {
+        pickArtist(option.dataset.artist);
+        artists.open = false;
+        artists.querySelector("summary").focus({ preventScroll: true });
+        return apply();
+      }
       const chip = e.target.closest(".chip");
       if (!chip) return;
       const set = selected[chip.dataset.group], value = chip.dataset.value;

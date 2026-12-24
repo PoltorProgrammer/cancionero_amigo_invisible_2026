@@ -1,0 +1,31 @@
+{title: Santa nit}
+{artist: Tradicional}
+{key: G}
+{meta: draft false}
+{meta: tags navidad, catalán}
+{meta: cover nadal-santa-nit.svg}
+# Chord changes follow acordscatala.cat (checked there, not by ear).
+
+{start_of_verse: Estrofa}
+[G]Santa nit, plàcida nit,
+[D]els pas[G]tors han sentit,
+[C]l'al·leluia, que els [G]àngels, cantant,
+[C]en el món han es[G]tat escampant:
+[D7]El Messies és [G]nat, el Mes[D7]sies és [G]nat.
+{end_of_verse}
+
+{start_of_verse: Estrofa}
+[G]Santa nit, plàcida nit,
+[D]ja es[G]tà tot adormit,
+[C]vetlla sols en la [G]cambra bressant,
+[C]dolça mare que al [G]nen va cantant:
+[D7]dorm en pau i re[G]pòs, dorm en [D7]pau i re[G]pòs.
+{end_of_verse}
+
+{start_of_verse: Estrofa}
+[G]Santa nit, plàcida nit,
+[D]el Je[G]sús tan petit,
+[C]és el Déu, Ser su[G]prem poderós,
+[C]en humil peti[G]tesa reclòs,
+[D7]per l'home redi[G]mir, per l'[D7]home redi[G]mir.
+{end_of_verse}

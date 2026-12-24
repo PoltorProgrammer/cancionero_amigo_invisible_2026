@@ -1,0 +1,24 @@
+{title: Caga tió}
+{artist: Tradicional}
+{key: G}
+{meta: draft false}
+{meta: tags navidad, catalán}
+{meta: cover nadal-caga-tio.svg}
+# Chord changes follow acordscatala.cat (checked there, not by ear).
+
+{start_of_verse: Estrofa}
+[D]Caga [G]tió,
+[D]ametlles i [G]torró,
+no [G]caguis a[C]rengades,
+que [D]són massa sa[G]lades,
+[G]caga to[C]rrons,
+que [D]són més [G]bons.
+{end_of_verse}
+
+{start_of_verse: Estrofa}
+[D]Caga [G]tió,
+[D]ametlles i [G]torró,
+si [G]no vols ca[C]gar,
+et [D]daré un cop de [G]bastó.
+[D]Caga [G]tió!
+{end_of_verse}

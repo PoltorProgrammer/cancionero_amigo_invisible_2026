@@ -12,7 +12,7 @@ extension in `web/songs/`. File names are lowercase with hyphens:
 {key: G}
 {capo: 2}
 {meta: draft false}
-{meta: tags clásica, inglés, para empezar}
+{meta: tags clásica, inglés}
 
 {start_of_verse: Estrofa}
 [G]Aquí va la primera frase de la letra
@@ -41,7 +41,7 @@ semitones. Paste the result under the header.
 | `{key: …}` | Yes | Key of the chords as written |
 | `{capo: N}` | Only with a capo | Fret. Leave the line out if there is none |
 | `{meta: draft false}` | To show it | Without this line, or with `true`, the song is a draft |
-| `{meta: tags …}` | No | Comma-separated |
+| `{meta: tags …}` | No | Comma-separated. Do not write `principiante`: the app adds it to songs with only major and minor chords and no finger barre |
 | `{meta: original_key …}` | No | Only if the written chords, with their capo, do not sound like the original |
 | `{meta: cover …}` | No | File in `web/assets/img/covers/` |
 

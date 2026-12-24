@@ -32,10 +32,10 @@ tu sobrino, que te quiere mucho</h3>
 ## Cómo se usa
 
 - **Elige un disco**, o busca por título, artista o un trozo de la letra.
-- **Pasa página** con las flechas o tocando las esquinas de abajo.
-- Si prefieres que la canción **baje sola**, cambia de modo abajo a la izquierda y
-  dale al play.
-- Con **−** y **+** cambias el tono. **Fácil** quiere decir que los acordes son
+- En el **móvil**, dale al play y la canción **baja sola**.
+- En el **ordenador**, se pasa página con las flechas o tocando las esquinas de
+  abajo; también puede bajar sola cambiando de modo abajo a la izquierda.
+- Toca **Tono** para cambiarlo. **Fácil** quiere decir que los acordes son
   sencillos (sin cejilla).
 
 ---

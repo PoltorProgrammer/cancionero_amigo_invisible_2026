@@ -7,11 +7,12 @@
     D7: "xx0212", G7: "320001", B7: "x21202", Fmaj7: "xx3210",
     Am7: "x02010", Em7: "022030", Dm7: "xx0211", Bm7: "x20202", C7: "x32310", Cmaj7: "x32000", Dmaj7: "xx0222", Amaj7: "x02120", Gmaj7: "320002",
     Cadd9: "x32033", A7sus4: "x02033",
+    Csus4: "x33010", Gsus4: "330013", D7sus4: "xx0213", E7sus4: "020200", Aadd9: "x02420", Eadd9: "024100", Fadd9: "xx3213", Gadd9: "3x0203",
     Asus2: "x02200", Asus4: "x02230", Dsus2: "xx0230", Dsus4: "xx0233", Esus4: "022200",
   };
   // Barre shapes rooted on the 6th (E) and 5th (A) strings, by chord quality.
-  const E_SHAPES = { "": "022100", m: "022000", 7: "020100", m7: "020000", maj7: "021100" };
-  const A_SHAPES = { "": "x02220", m: "x02210", 7: "x02020", m7: "x02010", maj7: "x02120" };
+  const E_SHAPES = { "": "022100", m: "022000", 7: "020100", m7: "020000", maj7: "021100", sus2: "024400", sus4: "022200", "7sus4": "020200", add9: "024100" };
+  const A_SHAPES = { "": "x02220", m: "x02210", 7: "x02020", m7: "x02010", maj7: "x02120", sus2: "x02200", sus4: "x02230", "7sus4": "x02030", add9: "x02420" };
 
   function shape(name) {
     const base = name.split("/")[0];
@@ -51,10 +52,12 @@
     const s = shape(name);
     if (!s) return `<figure class="diagram"><figcaption>${escapeHtml(name)}</figcaption></figure>`;
     const first = Math.max(...s.frets) > 4 ? s.barre : 1;
-    const y = (fret) => 21 + (fret - first) * 10;
+    // Four frets, or five for the wider shapes.
+    const rows = Math.max(4, Math.max(...s.frets) - first + 1), step = 40 / rows;
+    const y = (fret) => 16 + (fret - first + 0.5) * step;
     let svg = "";
     for (let i = 0; i < 6; i++) svg += `<path d="M${10 + i * 8} 16v40" />`;
-    for (let i = 0; i < 5; i++) svg += `<path d="M10 ${16 + i * 10}h40" ${i || first > 1 ? "" : 'stroke-width="3"'}/>`;
+    for (let i = 0; i <= rows; i++) svg += `<path d="M10 ${16 + i * step}h40" ${i || first > 1 ? "" : 'stroke-width="3"'}/>`;
     if (first > 1) svg += `<text x="1" y="24" font-size="8" fill="currentColor" stroke="none">${first}</text>`;
     if (s.barre) {
       const from = s.frets.indexOf(s.barre), to = s.frets.lastIndexOf(s.barre);

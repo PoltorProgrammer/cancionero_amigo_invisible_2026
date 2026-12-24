@@ -36,6 +36,18 @@ Newest first.
 | 2026-12-24 | Text size is one "Aa" button that opens a slider | Chosen among four samples (`.priv/designs/text-size-controls.html`); tidier than A− and A+ |
 | 2026-12-24 | The page turner and scroll controls are centred under the book, not the window | The chords column pushes the book to the left |
 | 2026-12-24 | The page counter is one dot per turn, with plain arrows; hidden when a song fits in one view | Chosen among four samples (`.priv/designs/page-indicator.html`); more minimal |
+| 2026-12-24 | Phones only have scroll mode, and no − and + beside the tone: tapping it opens the list | Pages make little sense on a small screen, and there is less on it |
+| 2026-12-24 | On phones there is no bottom bar: tone, chips, play and text size share one row above the chords, and the speed slider floats only while playing | The lyrics need the room |
+| 2026-12-24 | Phone held sideways: beside the lyrics go the tone row, the chords in a grid, then play with the speed to its right | Her mock-up; the lyrics get the full height |
+| 2026-12-24 | Upright phones: the tone and Aa buttons sit a little in from the edges, except on very narrow screens | Her mock-up |
+| 2026-12-24 | Touch screens: one record at a time slides out by itself while scrolling, and covers are a little narrower to make room | There is no mouse to hover with |
+| 2026-12-24 | Upright phones show the records in two columns | Looks better, and more songs fit on a screen |
+| 2026-12-24 | "Sorpréndeme" is a small round shuffle button to the right of the title | A symbol is clear on its own |
+| 2026-12-24 | Category chips take two lines at most; the rest go into a "…" menu, which lights up when one of them is picked | New categories must not push the songs down |
+| 2026-12-24 | Christmas songs get the tag "navidad"; traditional ones have "Tradicional" as artist and a cover drawn by us | They have no album |
+| 2026-12-24 | All I Want: slash chords plain, its Cm family as C or D7. M'agrada el Nadal: C shapes with capo 3, Dm for Bb | No finger barre |
+| 2026-12-24 | "para empezar" is now "principiante", added by the app: only major and minor chords, and a key with no finger barre | New songs get it without tagging by hand |
+| 2026-12-24 | The artist filter is a menu styled like the sorting one, not the browser's list | One look for both |
 | 2026-12-23 | ChordPro format | A standard, editable by hand, and alignment does not break |
 | 2026-12-23 | No audio synchronisation | She plays at her own pace |
 

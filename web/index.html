@@ -18,7 +18,7 @@
           <h1>El cancionero</h1>
           <p class="dedication">Para mi tía. Elige un disco y a tocar.</p>
         </div>
-        <button type="button" id="random" class="btn primary">Sorpréndeme</button>
+        <button type="button" id="random" class="btn primary" aria-label="Sorpréndeme" title="Sorpréndeme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
       </div>
       <div class="filters" id="filters"></div>
       <div class="tools" id="tools">
@@ -46,7 +46,7 @@
         <button type="button" class="turn turn-next" data-action="next" aria-label="Página siguiente"></button>
       </div>
       <aside class="side">
-        <div id="key-slot"></div>
+        <div class="toolbar"><div id="key-slot"></div></div>
         <div class="chord-panel" id="chord-panel" role="group" aria-label="Acordes"></div>
       </aside>
     </div>

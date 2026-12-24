@@ -42,3 +42,8 @@
 - La Marina està morena (Figa Flawas) has a sheet but is not in
   `docs/song-list-ideas.md`. In the night is on the list but has no sheet.
 - No sheet yet for Caminando por la vida or Como Camarón. Bamboleo and Wonderwall sheets are in Em shapes, capo 2.
+
+## Christmas carols (2026-12-24)
+
+- Words: the Nadales booklet of the Mollerussa music school (emmm.mollerussa.cat). Caga tió is written from the common version.
+- Chords: acordscatala.cat, moved to open shapes. Not checked by ear.
