@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El cancionero</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="home">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>El cancionero</h1>
+          <p class="dedication">Para mi tía. Elige un disco y a tocar.</p>
+        </div>
+        <button type="button" id="random" class="btn primary">Sorpréndeme</button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="tools" id="tools">
+        <button type="button" class="tool" id="clear" aria-label="Quitar filtros" title="Quitar filtros" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h16l-6 7v8l-4-2v-6zM16 15l6 6m0-6-6 6"/></svg></button>
+        <details class="sort" id="sort">
+          <summary aria-label="Ordenar" title="Ordenar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4M3 8l4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg></summary>
+          <div class="sort-menu">
+            <button type="button" data-sort="title" aria-pressed="true">Título</button>
+            <button type="button" data-sort="artist" aria-pressed="false">Artista</button>
+            <button type="button" data-sort="easiest" aria-pressed="false">Menos acordes</button>
+          </div>
+        </details>
+      </div>
+    </header>
+    <ul class="records" id="records"></ul>
+  </div>
+
+  <main id="song" hidden>
+    <header class="song-header" id="song-header"></header>
+    <div class="stand">
+      <div class="book" id="book">
+        <div class="viewport" id="viewport"><div class="flow" id="flow"></div></div>
+        <div class="spread" id="spread"></div>
+        <button type="button" class="turn turn-prev" data-action="prev" aria-label="Página anterior"></button>
+        <button type="button" class="turn turn-next" data-action="next" aria-label="Página siguiente"></button>
+      </div>
+      <aside class="side">
+        <div id="key-slot"></div>
+        <div class="chord-panel" id="chord-panel" role="group" aria-label="Acordes"></div>
+      </aside>
+    </div>
+    <footer class="controls">
+      <div class="mode-switch" role="group" aria-label="Forma de leer">
+        <button type="button" data-mode="book" aria-label="Libro" title="Libro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5.5v13c4-1 7-.5 9 1 2-1.500 5-2 9-1v-13c-4-1-7-.5-9 1zv13"/></svg></button>
+        <button type="button" data-mode="scroll" aria-label="Seguido" title="Seguido"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 7v10m-3.500-3.500L12 17l3.500-3.500"/></svg></button>
+      </div>
+      <div class="pager">
+        <button type="button" class="btn arrow" data-action="prev" aria-label="Página anterior">‹</button>
+        <span id="page-number" aria-live="polite"></span>
+        <button type="button" class="btn primary arrow" data-action="next" aria-label="Página siguiente">›</button>
+      </div>
+      <div class="autoscroll">
+        <button type="button" class="play" data-action="scroll" aria-pressed="false" aria-label="Bajar sola" title="Bajar sola">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.5v13l11-6.5z"/><path class="stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+        </button>
+        <div class="speed">
+          <button type="button" data-action="slower" aria-label="Más lento" title="Más lento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <input type="range" id="speed" min="1" max="10" step="1" aria-label="Velocidad">
+          <button type="button" data-action="faster" aria-label="Más rápido" title="Más rápido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 13l6 6 6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="settings">
+        <span class="text-size">
+          <button type="button" class="btn" data-action="smaller" aria-label="Letra más pequeña">A−</button>
+          <button type="button" class="btn" data-action="larger" aria-label="Letra más grande">A+</button>
+        </span>
+      </div>
+    </footer>
+    <dialog id="key-dialog" aria-labelledby="key-dialog-title">
+      <div class="dialog-head">
+        <h3 id="key-dialog-title">Elige el tono</h3>
+        <button type="button" class="btn" data-action="close-keys">Cerrar</button>
+      </div>
+      <ul id="key-list"></ul>
+    </dialog>
+  </main>
+
+  <script src="js/transpose.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/chordpro.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

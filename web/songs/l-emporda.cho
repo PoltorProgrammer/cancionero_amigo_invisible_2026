@@ -1,0 +1,72 @@
+{title: L'Empordà}
+{artist: Sopa de Cabra}
+{key: C}
+{capo: 4}
+{meta: draft false}
+{meta: tags rock, catalán}
+{meta: cover la-roda.jpg}
+# Sheet in E. With capo 4 every chord is an open shape.
+
+{start_of_verse: Entrada}
+[C]
+{end_of_verse}
+
+{start_of_verse: Estrofa}
+[C]Nascut entre Blanes i C[Fmaj7]adaqués,
+[G]molt tocat per la tr[C]amuntana
+[C]d'una sola cosa pots est[Fmaj7]ar segur,
+[G]quan més vell més toc[C]at de l'ala.
+{end_of_verse}
+
+{start_of_chorus: Estribillo}
+[Fmaj7]Sempre deia que a la matinada es matar[C]ia,
+[G]però cap al migdia anava [Am]ben torr[Fmaj7]at
+[C]Somriu i diu que no t[Fmaj7]é pressa,
+[G]ningú m'espera[C] allà dalt
+[C]i anar a l'infern no m'[Fmaj7]interessa,
+[G]és molt més bonic l'[G]Empordà.
+{end_of_chorus}
+
+{start_of_verse: Solo}
+[C] [Fmaj7] [G] [C] [C] [Fmaj7] [G] [C]
+{end_of_verse}
+
+{start_of_verse: Estrofa}
+[C]Varen passar ampoll[Fmaj7]es i anys
+[G]i en Siset encar[C]a aguantava
+[C]dormint la mona a la vora del T[Fmaj7]er
+[G]però ell mai no s'h[C]i tirava
+{end_of_verse}
+
+{start_of_chorus: Estribillo}
+[Fmaj7]Sempre deia que a la matinada es matar[C]ia,
+[G]però cap al migdia anava [Am]ben torr[Fmaj7]at
+[C]Somriu i diu que no t[Fmaj7]é pressa,
+[G]ningú m'espera[C] allà dalt
+[C]i anar a l'infern no m'[Fmaj7]interessa,
+[G]és molt més bonic l'[G]Empordà.
+{end_of_chorus}
+
+{start_of_verse: Solo}
+[C] [Fmaj7] [G] [C] [C] [Fmaj7] [G] [C] [C] [Fmaj7] [G] [C] [C] [Fmaj7] [G] [C]
+{end_of_verse}
+
+{start_of_chorus: Estribillo}
+[C]Somriu i diu que no t[Fmaj7]é pressa,
+[G]ningú m'espera[C] allà dalt
+[C]i anar a l'infern no m'[Fmaj7]interessa,
+[G]és molt més bonic l'[G]Empordà.
+{end_of_chorus}
+
+{start_of_bridge: Puente}
+[Am]I quan veig la ll[Fmaj7]um de l'alba
+[G]se'm treuen les ganes de marx[C]ar
+[Fmaj7]potser que avui no es suic[C]idi
+[G]potser ho deixi fins demà.
+{end_of_bridge}
+
+{start_of_verse: Final}
+[Bm7]Fins[G] d[D]emà[G] [Bm7] [G] [D] [G]
+[Bm7] [G] [D] [G] [Bm7] [G] [D] [G] fins demà.
+[D] [G] [A] [D] [D] [G] [A] [G] [D]
+{end_of_verse}

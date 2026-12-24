@@ -1,0 +1,25 @@
+# Private material: drafts, references and leftovers
+.priv/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build output
+dist/
+
+# Temporary files and dependencies
+*.log
+*.tmp
+node_modules/
+__pycache__/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
