@@ -1,19 +1,27 @@
 <div align="center">
 
-# El cancionero 🎸🎄
+# 🎄 El cancionero 🎸
 
-## ¡Feliz Navidad, tía!
+# ¡Feliz Navidad, tía!
 
-Este es mi regalo: un cancionero hecho para ti, para que vayas cogiendo la
-guitarra con canciones de siempre y puedas ajustar la dificultad mientras progresas.
+<h3>Este es mi regalo: un cancionero<br>
+hecho para ti, para que vayas<br>
+cogiendo la guitarra con canciones<br>
+de siempre y puedas ajustar la<br>
+dificultad mientras progresas.</h3>
 
-Confieso que te he stalkeado un poco en Spotify para escoger algunas canciones.
-¡Y con el tiempo podemos añadir muchas más!
+<h3>Confieso que te he stalkeado un poco<br>
+en Spotify para escoger algunas<br>
+canciones. ¡Y con el tiempo<br>
+podemos añadir muchas más!</h3>
 
-Espero que sigas practicando mucho, y poder escucharte estas Navidades y las que vengan. ¡Bienvenida al club de las guitarras de la familia!
+<h3>Espero que sigas practicando mucho,<br>
+y poder escucharte estas Navidades<br>
+y las que vengan. ¡Bienvenida al<br>
+club de las guitarras de la familia!</h3>
 
-Con mucho cariño,<br>
-tu sobrino, que te quiere mucho
+<h3>Con mucho cariño,<br>
+tu sobrino, que te quiere mucho</h3>
 
 <a href="https://poltorprogrammer.github.io/cancionero_amigo_invisible_2026/">
   <img src="docs/assets/open-button.svg" alt="Abrir el cancionero" width="300">
