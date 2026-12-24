@@ -1,0 +1,49 @@
+{title: M'agrada el Nadal}
+{artist: Dàmaris Gelabert}
+{key: C}
+{capo: 3}
+{meta: draft false}
+{meta: tags navidad, catalán}
+{meta: cover magrada-el-nadal.jpg}
+# From Eb. Dm stands in for Bb, and one passing Eb is left out.
+# The last verse takes the chords of the first.
+
+{start_of_verse: Entrada}
+[C] [C] [C] [Dm]
+{end_of_verse}
+
+{start_of_verse: Estrofa}
+M’agrada el Na[C]dal, faig petons i re[Em]gals
+els carrers i els bal[Fmaj7]cons, plens de llums i co[G]lors.
+M’agrada el Na[Fmaj7]dal, un pessebre com [Dm]cal
+pastorets i tor[Fmaj7]rons i cançons vora el [C]foc.
+{end_of_verse}
+
+{start_of_bridge: Puente}
+[Fmaj7] [G]
+Quan miro la [Am]nit veig el vidre ente[D]lat,
+escric amb el [Fmaj7]dit Bon Nadal i un de[C]sig.
+{end_of_bridge}
+
+{start_of_chorus: Estribillo}
+Vull pujar dalt del [C]cel per fer surf amb l’es[G]tel
+fins l’estrella d’Or[Fmaj7]ient que s’apaga i s’en[G]cén.
+Vull un somni de [C]neu per baixar amb un tri[G]neu
+poder [E]veure el rei b[Am]lanc, fent de [G]mag un ins[Fmaj7]tant.
+M'agrada el Na[C]dal.
+{end_of_chorus}
+
+{comment: Otra vez desde el principio}
+
+{start_of_verse: Estrofa}
+Vull un tall d[C]e torró, pel pastor e[Em]l rovelló.
+I carbó dins un sac, [Fmaj7]el dimoni escuat. [G]
+Vull que em do[Fmaj7]nis cançons i un sac [Dm]ple de petons
+i un dibuix d’a[Fmaj7]quest món sense mals ni[C] canons.
+M'agrada el Na[C]dal.
+{end_of_verse}
+
+{start_of_verse: Final}
+[C] [Fmaj7] [Am] [G]
+[C] [Fmaj7] [Am] [G]
+{end_of_verse}
