@@ -159,9 +159,33 @@ img.cover { object-fit: cover; }
 .mode-switch button { position: relative; display: flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 99px; padding: 6px 18px; }
 .mode-switch button[aria-pressed="true"] { color: var(--on-accent); }
 .mode-switch svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.btn.arrow { min-width: 46px; font-size: 1.4rem; line-height: 1; padding: 4px 12px 8px; }
-.pager, .autoscroll, .settings, .text-size { display: flex; align-items: center; gap: 8px; }
-.pager span { min-width: 10ch; text-align: center; }
+.pager, .autoscroll, .settings { display: flex; align-items: center; gap: 8px; }
+.pager, .autoscroll { position: relative; }
+/* Page turner: plain arrows and one dot per turn */
+.pager .arrow { display: grid; place-items: center; width: 40px; height: 40px; padding: 0 0 5px; border: 0; border-radius: 50%; background: none; font-size: 1.6rem; line-height: 1; }
+.pager .arrow:hover:enabled { background: #ffffff1a; }
+.pager .arrow:disabled { opacity: .3; cursor: default; }
+.dots { display: flex; align-items: center; }
+.dots button { display: grid; place-items: center; width: 18px; height: 30px; padding: 0; border: 0; background: none; transition: width .2s; } /* wider than the dot, to be easy to hit */
+.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 99px; background: var(--muted); transition: width .2s, background .2s; }
+.dots button[aria-current="true"] { width: 34px; }
+.dots button[aria-current="true"]::before { width: 26px; background: var(--accent); }
+.dots.many button { width: 11px; }
+.dots.many button::before { width: 6px; height: 6px; }
+.dots.many button[aria-current="true"] { width: 22px; }
+.dots.many button[aria-current="true"]::before { width: 17px; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Text size: one button that opens a slider above it */
+.size-menu { position: relative; }
+.size-menu summary { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--muted); border-radius: 50%; list-style: none; cursor: pointer; font: 800 1.05rem "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+.size-menu summary::-webkit-details-marker { display: none; }
+.size-menu[open] summary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.size-slider { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 5; width: max-content; gap: 8px; padding: 8px 14px; border: 2px solid var(--muted); box-shadow: 0 12px 28px #0007; }
+.size-slider span { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 800; line-height: 1; }
+.size-menu .size-slider input { width: clamp(96px, 30vw, 170px); } /* outranks .speed input */
+.size-slider .small-a { font-size: .9rem; }
+.size-slider .big-a { font-size: 1.5rem; }
 
 /* Auto-scroll: play or pause, and a slider for the speed */
 .autoscroll { gap: 12px; }
@@ -218,11 +242,19 @@ img.cover { object-fit: cover; }
   .turn { bottom: 10px; }
   .turn-prev { left: 8px; }
   .turn-next { right: 12px; }
-  .controls { justify-content: center; gap: 6px; font-size: .82rem; }
+  .controls { justify-content: space-between; gap: 6px; font-size: .82rem; }
+  /* The scroll controls are too wide to share a row and stay centred. */
+  .scroll-mode .autoscroll { order: -1; flex-basis: 100%; justify-content: center; }
   .btn { padding: 6px 10px; }
   .controls .btn { padding: 5px 8px; }
   .mode-switch button { padding: 5px 13px; }
   .mode-switch svg { width: 20px; height: 20px; }
-  .btn.arrow { min-width: 40px; }
-  .autoscroll, .pager, .settings, .text-size { gap: 5px; }
+  .size-menu summary { width: 36px; height: 36px; font-size: .95rem; }
+  .pager .arrow { width: 30px; height: 36px; }
+  .pager, .dots { gap: 0; }
+  .dots:not(.many) button { width: 12px; }
+  .dots:not(.many) button::before { width: 7px; height: 7px; }
+  .dots:not(.many) button[aria-current="true"] { width: 25px; }
+  .dots:not(.many) button[aria-current="true"]::before { width: 19px; }
+  .autoscroll, .settings { gap: 5px; }
 }

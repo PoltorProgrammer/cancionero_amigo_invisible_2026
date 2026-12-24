@@ -156,7 +156,12 @@
   }
 
   /* ---------- Layout: book and scroll ---------- */
-  const setSize = (rem) => document.documentElement.style.setProperty("--lyric-size", rem + "rem");
+  const sizeMenu = $("size-menu"), sizeInput = $("size");
+  function setSize(rem) {
+    document.documentElement.style.setProperty("--lyric-size", rem + "rem");
+    sizeInput.value = Math.round(rem * 100);
+    sizeInput.style.setProperty("--done", ((sizeInput.value - sizeInput.min) / (sizeInput.max - sizeInput.min)) * 100 + "%");
+  }
   const COLUMN_GAP = 40;
   const TURN_MS = 480;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -294,6 +299,20 @@
     art.style.marginLeft = extra + "px";
   }
 
+  /* The page turner (or the scroll controls) sits centred under the book, without running into the buttons at the sides. */
+  function centreUnderBook() {
+    const middle = view.querySelector(mode === "scroll" ? ".autoscroll" : ".pager");
+    middle.style.left = "";
+    const own = middle.getBoundingClientRect(), under = book.getBoundingClientRect();
+    let dx = under.left + under.width / 2 - (own.left + own.width / 2);
+    for (const [selector, before] of [[".mode-switch", true], [".settings", false]]) {
+      const other = view.querySelector(selector).getBoundingClientRect();
+      if (other.bottom <= own.top || other.top >= own.bottom) continue; // on another row
+      dx = before ? Math.max(dx, Math.min(0, other.right + 8 - own.left)) : Math.min(dx, Math.max(0, other.left - 8 - own.right));
+    }
+    middle.style.left = dx + "px";
+  }
+
   function layout() {
     if (!current) return;
     finishTurn();
@@ -311,6 +330,7 @@
     view.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
     alignHeader();
     showPage(Math.min(page, views - 1));
+    centreUnderBook(); // after the dots are drawn: they set the width
   }
 
   function showPage(n) {
@@ -322,6 +342,15 @@
   function updatePager() {
     const last = Math.min(pages, (page + 1) * perView), first = page * perView + 1;
     $("page-number").textContent = `${last > first ? `${first}–${last}` : first} de ${pages}`;
+    // One dot for each turn of the page; nothing to turn, nothing to show.
+    const dots = $("page-dots");
+    if (dots.children.length !== views) {
+      dots.innerHTML = Array.from({ length: views }, (_, i) =>
+        `<button type="button" data-view="${i}" aria-label="Página ${i * perView + 1}"></button>`).join("");
+      dots.classList.toggle("many", views > 8);
+    }
+    [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", i === page));
+    view.querySelector(".pager").style.visibility = views > 1 ? "" : "hidden";
     view.querySelectorAll('[data-action="prev"]').forEach((b) => (b.disabled = page === 0));
     view.querySelectorAll('[data-action="next"]').forEach((b) => (b.disabled = page >= views - 1));
   }
@@ -422,6 +451,7 @@
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.mode) { mode = b.dataset.mode; save("mode-" + current.id, mode); page = 0; return layout(); }
+    if (b.dataset.view) return goToPage(Number(b.dataset.view));
     if (b.dataset.shift) { keyDialog.close(); return setShift(Number(b.dataset.shift)); }
     const action = b.dataset.action;
     const refocus = () => view.querySelector(`[data-action="${action}"]`).focus();
@@ -436,18 +466,28 @@
     if (action === "scroll") toggleScroll();
     if (action === "slower") setSpeed(speed - 1);
     if (action === "faster") setSpeed(speed + 1);
-    if (action === "smaller" || action === "larger") {
-      size = Math.round(Math.max(0.85, Math.min(2, size + (action === "larger" ? 0.1 : -0.1))) * 100) / 100;
-      save("size", size);
-      layout();
-    }
   });
+
+  /* Text size: the pages are counted again while the slider moves, once per frame at most. */
+  let sizing = 0;
+  sizeInput.addEventListener("input", () => {
+    size = sizeInput.value / 100;
+    save("size", size);
+    cancelAnimationFrame(sizing);
+    sizing = requestAnimationFrame(layout);
+  });
+  document.addEventListener("pointerdown", (e) => { if (!sizeMenu.contains(e.target)) sizeMenu.open = false; });
+  addEventListener("hashchange", () => { sizeMenu.open = false; });
 
   /* Keyboard and page-turner pedals; swipe on touch screens. */
   document.addEventListener("keydown", (e) => {
     if (!current || keyDialog.open) return;
-    if (e.key === "Escape") { location.hash = ""; return; }
-    if (e.target.closest("input") || (e.target.closest("button, a") && (e.key === " " || e.key === "Enter"))) return;
+    if (e.key === "Escape") {
+      if (sizeMenu.open) sizeMenu.open = false;
+      else location.hash = "";
+      return;
+    }
+    if (e.target.closest("input") || (e.target.closest("button, a, summary") && (e.key === " " || e.key === "Enter"))) return;
     const forward = ["ArrowRight", "PageDown", "ArrowDown", " "].includes(e.key);
     const back = ["ArrowLeft", "PageUp", "ArrowUp"].includes(e.key);
     if (!forward && !back) return;
@@ -466,7 +506,7 @@
   let timer;
   const relayout = () => { clearTimeout(timer); timer = setTimeout(layout, 150); };
   new ResizeObserver(relayout).observe(book);
-  addEventListener("resize", alignHeader); // the book can move without changing size
+  addEventListener("resize", () => { alignHeader(); centreUnderBook(); }); // the book can move without changing size
   document.fonts.addEventListener("loadingdone", relayout);
   addEventListener("hashchange", route);
   document.fonts.ready.then(layout);

@@ -33,6 +33,9 @@ Newest first.
 | 2026-12-24 | The repository is public. `README.md` is in Spanish and speaks to her; the technical notes are in `docs/technical.md` | It is part of the gift |
 | 2026-12-24 | The capo fret is a chip above the tone, not a line under the title. The back button is a circle | It belongs with the tone it depends on |
 | 2026-12-24 | On a song page the cover lines up with the edge of the paper, with the back arrow in the space left of the book, where the window is wide enough | A tidier header |
+| 2026-12-24 | Text size is one "Aa" button that opens a slider | Chosen among four samples (`.priv/designs/text-size-controls.html`); tidier than A− and A+ |
+| 2026-12-24 | The page turner and scroll controls are centred under the book, not the window | The chords column pushes the book to the left |
+| 2026-12-24 | The page counter is one dot per turn, with plain arrows; hidden when a song fits in one view | Chosen among four samples (`.priv/designs/page-indicator.html`); more minimal |
 | 2026-12-23 | ChordPro format | A standard, editable by hand, and alignment does not break |
 | 2026-12-23 | No audio synchronisation | She plays at her own pace |
 
