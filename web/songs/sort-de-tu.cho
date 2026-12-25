@@ -2,154 +2,74 @@
 {artist: Oques Grasses}
 {key: C}
 {capo: 3}
-{meta: draft true}
+{meta: draft false}
 {meta: tags catalán}
 
-[Intro]
-Eb Bb Cm Gm Ab Eb Bb
+{start_of_verse: Entrada}
+[C] [G] [Am] [Em] [Fmaj7] [C] [G]
+{end_of_verse}
 
-[Verse 1]
-   Eb           Bb                 Cm
-Comença un dia nou a sobre les teulades,
-                  Gm                   Ab
-veiem com balla la foscor amb la matinada,
-                                          Eb
-la teva pell brillant com una estrella errant,
-                     Bb                   Eb
-jo vull quedar-me a viure entre les teves mans.
+{start_of_verse: Estrofa}
+[C] [G] [Am]
+[Em] [Fmaj7]
+[C]
+[G] [C]
+{end_of_verse}
 
-[Verse 2]
-                Bb                    Cm
-Un crit a l'univers i se't trenca la veu,
-                   Gm                    Ab
-el nostre amor té tant valor que no té preu.
-                                            Eb
-Brindem per les persones que han deixat petjada,
-                    Bb                       Ab
-pel dia que ens va portar al món la nostra mare.
+{start_of_verse: Estrofa}
+[G] [Am]
+[Em] [Fmaj7]
+[C]
+[G] [Fmaj7]
+{end_of_verse}
 
-[Chorus]
-        Bb
-I es igual,
-           Cm
-que costi tant,
-               Gm
-no hi ha res gratis,
-              Ab
-però estem aquí.
-              Bb
-Tu al meu costat,
-       Cm
-enamorant-me,
-         Ab
-d'aquesta vida,
-                 Ab
-que estem vivint.
-        Bb
-I es igual,
-           Cm
-estem de guais,
-                Bb
-que sembla un somni,
-              Eb
-però està passant.
-           Bb
-L'angoixa marxa,
-            Cm
-i mira de lluny.
-             Ab
-Però no m'espanta,
-              Eb
-si estic amb tu.
+{start_of_chorus: Estribillo}
+[G] [Am] [Em] [Fmaj7]
+[G] [Am] [Fmaj7] [Fmaj7]
+[G] [Am] [G] [C]
+[G] [Am] [Fmaj7] [C]
+{end_of_chorus}
 
-[Instrumental]
-Eb Bb Cm Gm Ab Cm Eb Bb
+{start_of_verse: Solo}
+[C] [G] [Am] [Em] [Fmaj7] [Am] [C] [G]
+{end_of_verse}
 
-[Verse 3]
-     Eb                    Bb            Cm
-Les fulles aguantant el cel, vull ser feliç,
-         Gm
-sense entendre res.
-            Ab                         Eb
-El pes que tinc de voler ser qui vull ser,
-          Eb Bb
-no em serveix.
+{start_of_verse: Estrofa}
+[C] [G] [Am]
+[Em]
+[Fmaj7] [C]
+[C] [G]
+{end_of_verse}
 
-[Verse 4]
-   Eb                            Bb
-Comença un dia nou amb el taronja de fons,
-       Cm                  Gm
-tot allò que cou, em fa així com soc.
-         Ab                         Ab
-Vull sentir que en tinc prou amb saber que ho donc tot,
-        Eb                 Bb
-i que queda temps, per fer-ho millor.
+{start_of_verse: Estrofa}
+[C] [G]
+[Am] [Em]
+[Fmaj7] [Fmaj7]
+[C] [G]
+{end_of_verse}
 
+{start_of_chorus: Estribillo}
+[G] [Am] [Em] [Fmaj7]
+[G] [Am] [Fmaj7] [Fmaj7]
+[G] [Am] [G] [C]
+[G] [Am] [Fmaj7] [C]
+{end_of_chorus}
 
-[Chorus]
-Ab        Bb
-I es igual,
-           Cm
-que costi tant,
-               Gm
-no hi ha res gratis,
-              Ab
-però estem aquí.
-              Bb
-Tu al meu costat,
-       Cm
-enamorant-me,
-         Ab
-d'aquesta vida,
-                 Ab
-que estem vivint.
-        Bb
-I es igual,
-           Cm
-estem de guais,
-                Bb
-que sembla un somni,
-              Eb
-però està passant.
-           Bb
-L'angoixa marxa,
-            Cm
-i mira de lluny.
-             Ab
-Però no m'espanta,
-              Eb
-si estic amb tu.
-
-[Verse 5]
-    Eb       Bb      Ab
-La sort que tinc de tu,
-    Cm              Bb
-la set que tinc de tot.
-Eb   Bb       Ab
-Un punt de llum,
-Gm           Bb
-un pou de pors.
- Eb     Bb       Ab
-Fes-me tocar el sol,
- Cm          Bb
-fins que em cremi.
- Eb       Bb      Ab
-Fes-me creure en tot,
- Cm               Bb
-fins que em trenqui.
-    Eb       Bb      Ab
-La sort que tinc de tu,
-    Cm              Bb
-la set que tinc de tot.
-Eb   Bb       Ab
-Un punt de llum,
-Gm           Bb
-un pou de pors.
- Eb     Bb       Ab
-Fes-me tocar el sol,
- Cm          Bb
-fins que em cremi.
- Eb       Bb      Ab
-Fes-me creure en tot,
- Bb             Eb
-SORT en tinc DE TU.
+{start_of_verse: Estrofa}
+[C] [G] [Fmaj7]
+[Am] [G]
+[C] [G] [Fmaj7]
+[Em] [G]
+[C] [G] [Fmaj7]
+[Am] [G]
+[C] [G] [Fmaj7]
+[Am] [G]
+[C] [G] [Fmaj7]
+[Am] [G]
+[C] [G] [Fmaj7]
+[Em] [G]
+[C] [G] [Fmaj7]
+[Am] [G]
+[C] [G] [Fmaj7]
+[G] [C]
+{end_of_verse}
