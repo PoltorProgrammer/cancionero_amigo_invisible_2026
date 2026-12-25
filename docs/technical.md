@@ -27,6 +27,7 @@ Code, file names, documents and notes are in English. The interface and the main
 │   │   └── filters.js      Search and filters
 │   ├── songs/              One song per file (.cho)
 │   └── assets/img/covers/
+├── .claude/skills/add-song/  Skill that adds a song from a chord page (SKILL.md)
 ├── docs/                   What we want to build
 ├── notes/                  Decisions and findings
 ├── tools/                  Local server, publishing build and converter

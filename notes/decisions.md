@@ -50,6 +50,7 @@ Newest first.
 | 2026-12-24 | The artist filter is a menu styled like the sorting one, not the browser's list | One look for both |
 | 2026-12-23 | ChordPro format | A standard, editable by hand, and alignment does not break |
 | 2026-12-23 | No audio synchronisation | She plays at her own pace |
+| 2026-12-25 | The `/add-song` skill downloads a chord page for a song name and keeps only its chords and section labels; no lyrics are taken from the web. It replaces "nothing is scraped" | The repeated steps are written down once and the chords come without retyping. Lyrics stay copyrighted, as on 2026-12-23 |
 
 ## Still open
 - The deadline.
